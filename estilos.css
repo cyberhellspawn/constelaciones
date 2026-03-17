@@ -1,0 +1,152 @@
+body{
+margin:0;
+overflow:hidden;
+background:black;
+}
+
+/* CIELO */
+
+#sky{
+position:absolute;
+left:0;
+top:0;
+width:3000px;
+height:2000px;
+}
+
+/* ESTRELLAS DE FONDO */
+
+.fondo-estrella{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+opacity:0.8;
+animation:parpadeo 3s infinite alternate;
+}
+
+@keyframes parpadeo{
+from{opacity:0.2; transform:scale(0.8);}
+to{opacity:1; transform:scale(1.4);}
+}
+
+/* NEBULAS */
+
+.nebula{
+position:absolute;
+width:300px;
+height:300px;
+border-radius:50%;
+background:radial-gradient(circle,
+rgba(120,80,255,0.25),
+rgba(80,120,255,0.15),
+transparent 70%);
+filter:blur(40px);
+opacity:0.6;
+}
+
+/* ESTRELLA FUGAZ */
+
+.fugaz{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+box-shadow:0 0 8px white;
+}
+
+.fugaz::after{
+content:"";
+position:absolute;
+width:80px;
+height:2px;
+background:linear-gradient(to right,white,transparent);
+left:-80px;
+}
+
+/* CONSTELACIONES */
+
+.contenedor{
+position:absolute;
+width:400px;
+cursor:pointer;
+}
+
+.contenedor img.principal{
+width:100%;
+opacity:0.2;
+transition:0.5s;
+display:block;
+}
+
+.contenedor:hover img.principal{
+opacity:1;
+}
+
+.estrella{
+position:absolute;
+width:6px;
+height:6px;
+background:white;
+border-radius:50%;
+box-shadow:0 0 6px gold;
+}
+
+.estrella.grande{
+width:8px;
+height:8px;
+}
+
+svg{
+position:absolute;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+line{
+stroke:white;
+stroke-width:1;
+opacity:0;
+transition:0.5s;
+}
+
+.contenedor:hover line{
+opacity:1;
+filter:drop-shadow(0 0 4px gold);
+}
+
+/* TEXTO */
+
+.rectangulo{
+width:100%;
+padding:15px;
+margin-top:10px;
+background:linear-gradient(to right,transparent,rgba(0,0,0,0.7),transparent);
+text-align:center;
+color:white;
+opacity:0;
+transform:translateY(20px);
+transition:0.6s;
+}
+
+.contenedor:hover .rectangulo{
+opacity:1;
+transform:translateY(0);
+}
+
+/* TOOLTIP */
+
+.tooltip{
+position:absolute;
+background:rgba(0,0,0,0.8);
+color:gold;
+padding:6px 10px;
+border-radius:6px;
+font-size:14px;
+display:none;
+box-shadow:0 0 10px gold;
+white-space:nowrap;
+pointer-events:none;
+}

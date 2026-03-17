@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Cielo estelar arrastrable</title>
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+background:black;
+font-family:Arial;
+}
+
+/* CIELO */
+
+#sky{
+position:absolute;
+left:0;
+top:0;
+width:3000px;
+height:2000px;
+}
+
+/* ESTRELLAS DE FONDO */
+
+.fondo-estrella{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+opacity:0.8;
+animation:parpadeo 3s infinite alternate;
+}
+
+@keyframes parpadeo{
+from{opacity:0.2; transform:scale(0.8);}
+to{opacity:1; transform:scale(1.4);}
+}
+
+/* NEBULAS */
+
+.nebula{
+position:absolute;
+width:300px;
+height:300px;
+border-radius:50%;
+background:conic-gradient(
+rgba(255, 99, 71, 0.7),
+rgba(245, 0, 247, 0.6),
+rgba(71, 40, 145, 0.8),
+rgba(255, 99, 71, 0.5),
+rgba(71, 188, 145, 0.4),
+transparent 30%);
+filter:blur(60px);
+opacity:0.5;
+}
+
+/* ESTRELLA FUGAZ */
+
+.fugaz{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+box-shadow:0 0 8px white;
+}
+
+.fugaz::after{
+content:"";
+position:absolute;
+width:80px;
+height:2px;
+background:linear-gradient(to right,yellow,transparent);
+left:-80px;
+}
+
+/* CONSTELACIONES */
+
+.contenedor{
+position:absolute;
+width:400px;
+height:300px;
+cursor:pointer;
+}
+
+.contenedor img.principal{
+width:100%;
+opacity:0.15;
+transition:0.5s;
+display:block;
+}
+
+.contenedor:hover img.principal{
+opacity:1;
+}
+
+/* Estrellas normales */
+.estrella {
+  position: absolute;
+  width: 5px;   /* tamaño base */
+  height: 5px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 12px gold;
+  transform: translate(-50%, -50%);
+  transition: transform 0.4s, background 0.4s, box-shadow 0.4s;
+}
+
+/* Estrellas grandes (10, 11 y 12) */
+.estrella.grande {
+  width: 8px;  
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 15px gold;
+  transition: transform 0.4s, background 0.4s, box-shadow 0.4s;
+}
+
+/* Al pasar el cursor sobre la imagen del contenedor */
+.contenedor:hover .estrella {
+  transform: scale(3);
+  background: gold;
+    clip-path: polygon(
+  50% 0%, 60% 40%, 100% 50%, 60% 60%, 
+  50% 100%, 40% 60%, 0% 50%, 40% 40%
+  );
+  box-shadow: 0 0 5px gold;
+  filter: drop-shadow(0 0 4px white)
+        drop-shadow(0 0 10px gold);
+}
+
+/* Las estrellas grandes crecen aún más */
+.contenedor:hover .estrella.grande {
+  transform: scale(3.5); 
+  background: gold;
+    clip-path: polygon(
+  50% 0%, 60% 40%, 100% 50%, 60% 60%, 
+  50% 100%, 40% 60%, 0% 50%, 40% 40%
+  );
+
+}
+
+/* SVG */
+
+svg{
+position:absolute;
+top:0;
+left:0;
+width:400px;
+height:300px;
+pointer-events:none;
+}
+
+line{
+stroke:white;
+stroke-width:1;
+opacity:0;
+transition:0.5s;
+}
+
+.contenedor:hover line{
+opacity:1;
+filter:drop-shadow(0 0 6px gold);
+}
+
+/* TEXTO */
+
+.rectangulo{
+width:100%;
+padding:15px;
+margin-top:10px;
+background:linear-gradient(to right,transparent,rgba(0,0,0,0.7),transparent);
+text-align:center;
+color:white;
+opacity:0;
+transform:translateY(20px);
+transition:0.6s;
+}
+
+.contenedor:hover .rectangulo{
+opacity:1;
+transform:translateY(0);
+}
+
+/* TOOLTIP */
+
+.tooltip{
+position:absolute;
+background:rgba(0,0,0,0.8);
+color:gold;
+padding:6px 10px;
+border-radius:6px;
+font-size:14px;
+display:none;
+box-shadow:0 0 10px gold;
+white-space:nowrap;
+pointer-events:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="sky">
+
+<!-- CONSTELACION 1 kituba -->
+
+<div class="contenedor" style="top:200px; left:300px;">
+
+<img src="kituba.png" class="principal">
+
+<div class="estrella" data-num="1" style="top:88px; left:245px;"></div>
+<div class="estrella" data-num="2" style="top:65px; left:215px;"></div>
+<div class="estrella" data-num="3" style="top:75px; left:285px;"></div>
+<div class="estrella" data-num="4" style="top:70px; left:230px;"></div>
+<div class="estrella" data-num="5" style="top:140px; left:220px;"></div>
+<div class="estrella" data-num="6" style="top:60px; left:250px;"></div>
+<div class="estrella" data-num="7" style="top:90px; left:195px;"></div>
+<div class="estrella" data-num="8" style="top:120px; left:200px;"></div>
+<div class="estrella" data-num="9" style="top:120px; left:170px;"></div>
+
+<div class="estrella grande" data-num="10" style="top:170px; left:200px;"></div>
+<div class="estrella grande" data-num="11" style="top:84px; left:355px;"></div>
+<div class="estrella grande" data-num="12" style="top:121px; left:272px;"></div>
+
+<svg viewBox="0 0 400 300">
+
+<line x1="200" y1="170" x2="225" y2="140"></line>
+<line x1="225" y1="140" x2="200" y2="120"></line>
+<line x1="200" y1="120" x2="170" y2="120"></line>
+<line x1="170" y1="120" x2="195" y2="90"></line>
+<line x1="195" y1="90" x2="215" y2="65"></line>
+<line x1="215" y1="65" x2="230" y2="75"></line>
+<line x1="230" y1="75" x2="250" y2="60"></line>
+<line x1="250" y1="60" x2="245" y2="88"></line>
+<line x1="245" y1="88" x2="272" y2="121"></line>
+<line x1="250" y1="60" x2="285" y2="75"></line>
+<line x1="285" y1="75" x2="355" y2="84"></line>
+
+</svg>
+
+<div class="rectangulo">
+KIT UBA <br> Madre de Toda la Miel
+</div>
+
+<div class="tooltip"></div>
+
+</div>
+
+<!-- CONSTELACIÓN 2 alastar-->
+
+<div class="contenedor" style="top:400px; left:600px;">
+
+<img src="alastar.png" class="principal">
+
+<div class="estrella" data-num="1" style="top:100px; left:180px;"></div>
+<div class="estrella grande" data-num="2" style="top:90px; left:260px;"></div>
+
+<svg>
+<line x1="180" y1="100" x2="260" y2="90"></line>
+</svg>
+
+<div class="rectangulo">
+Alastar <br> El niño de la Olla
+</div>
+
+<div class="tooltip"></div>
+
+</div>
+
+
+<!-- CONSTELACIÓN 3 ????-->
+
+<div class="contenedor" style="top:100px; left:800px;">
+
+<img src="incognito.png" class="principal">
+
+<div class="estrella" data-num="1" style="top:70px; left:200px;"></div>
+<div class="estrella grande" data-num="2" style="top:160px; left:210px;"></div>
+
+<svg>
+<line x1="200" y1="70" x2="210" y2="160"></line>
+</svg>
+
+<div class="rectangulo">
+???? <br> -------
+</div>
+
+<div class="tooltip"></div>
+
+</div>
+
+<!-- CONSTELACIÓN 4 Lio-->
+
+<div class="contenedor" style="top:600px; left:800px;">
+
+<img src="lio.png" class="principal">
+
+<div class="estrella" data-num="1" style="top:70px; left:200px;"></div>
+<div class="estrella grande" data-num="2" style="top:160px; left:210px;"></div>
+
+<svg>
+<line x1="200" y1="70" x2="210" y2="160"></line>
+</svg>
+
+<div class="rectangulo">
+Lio <br> Santo Pez Gato
+</div>
+
+<div class="tooltip"></div>
+
+</div>
+
+
+<!-- CONSTELACIÓN 5 Mal-->
+
+<div class="contenedor" style="top:800px; left:900px;">
+
+<img src="mal.png" class="principal">
+
+<div class="estrella" data-num="1" style="top:70px; left:200px;"></div>
+<div class="estrella grande" data-num="2" style="top:160px; left:210px;"></div>
+
+<svg>
+<line x1="200" y1="70" x2="210" y2="160"></line>
+</svg>
+
+<div class="rectangulo">
+Mal <br> Espada Espejo
+</div>
+
+<div class="tooltip"></div>
+
+</div>
+
+
+</div>
+
+<script>
+
+/* GENERAR ESTRELLAS */
+
+const sky=document.getElementById("sky")
+
+for(let i=0;i<500;i++){
+
+const star=document.createElement("div")
+star.className="fondo-estrella"
+
+star.style.left=Math.random()*3000+"px"
+star.style.top=Math.random()*2000+"px"
+
+star.style.animationDelay=Math.random()*3+"s"
+
+sky.appendChild(star)
+
+}
+
+/* NEBULAS */
+
+for(let i=0;i<6;i++){
+
+const nebula=document.createElement("div")
+nebula.className="nebula"
+
+nebula.style.left=Math.random()*2800+"px"
+nebula.style.top=Math.random()*1800+"px"
+
+sky.appendChild(nebula)
+
+}
+
+/* ESTRELLAS FUGACES */
+
+function crearFugaz(){
+
+const star=document.createElement("div")
+star.className="fugaz"
+
+let x=Math.random()*2800
+let y=Math.random()*800
+
+star.style.left=x+"px"
+star.style.top=y+"px"
+
+sky.appendChild(star)
+
+const velocidad=12
+
+const anim=setInterval(()=>{
+
+x+=velocidad
+y+=velocidad*0.5
+
+star.style.left=x+"px"
+star.style.top=y+"px"
+
+if(x>3200 || y>2200){
+
+clearInterval(anim)
+star.remove()
+
+}
+
+},16)
+
+}
+
+setInterval(crearFugaz,4000)
+
+/* TOOLTIP ESTRELLAS */
+
+document.querySelectorAll(".contenedor").forEach(contenedor=>{
+
+const tooltip=contenedor.querySelector(".tooltip")
+
+contenedor.querySelectorAll(".estrella").forEach(star=>{
+
+star.addEventListener("click",e=>{
+
+e.stopPropagation()
+
+const num=star.dataset.num
+const rect=star.getBoundingClientRect()
+const contRect=contenedor.getBoundingClientRect()
+
+tooltip.textContent=num
+tooltip.style.display="block"
+
+tooltip.style.left=(rect.left-contRect.left+15)+"px"
+tooltip.style.top=(rect.top-contRect.top-10)+"px"
+
+})
+
+})
+
+document.body.addEventListener("click",e=>{
+if(!contenedor.contains(e.target))
+tooltip.style.display="none"
+})
+
+})
+
+/* ARRASTRE DEL CIELO */
+
+let isDragging=false
+let lastX=0
+let lastY=0
+let offsetX=0
+let offsetY=0
+let velX=0
+let velY=0
+const friction=0.95
+
+document.addEventListener("mousedown",e=>{
+isDragging=true
+lastX=e.clientX
+lastY=e.clientY
+})
+
+document.addEventListener("mouseup",()=>isDragging=false)
+
+document.addEventListener("mousemove",e=>{
+
+if(!isDragging) return
+
+const dx=e.clientX-lastX
+const dy=e.clientY-lastY
+
+offsetX+=dx
+offsetY+=dy
+
+sky.style.left=offsetX+"px"
+sky.style.top=offsetY+"px"
+
+velX=dx
+velY=dy
+
+lastX=e.clientX
+lastY=e.clientY
+
+})
+
+function animate(){
+
+requestAnimationFrame(animate)
+
+if(!isDragging){
+
+offsetX+=velX
+offsetY+=velY
+
+sky.style.left=offsetX+"px"
+sky.style.top=offsetY+"px"
+
+velX*=friction
+velY*=friction
+
+}
+
+}
+
+animate()
+
+</script>
+
+</body>
+</html>
